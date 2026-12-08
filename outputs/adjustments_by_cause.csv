@@ -1,0 +1,17 @@
+direction,cause,lines,units,value_gbp
+Stock added back,Count or check correction,62,2557.0,5203.0
+Stock added back,Damage,28,1087.0,11124.0
+Stock added back,Found in stock,50,3335.0,6477.0
+Stock added back,No reason recorded,1665,186442.0,392418.0
+Stock added back,Product name only (no reason),773,28904.0,36697.0
+Stock added back,"Samples, display, given away",2,2.0,2.0
+Stock added back,"Sold on another channel, not booked",39,992.0,2659.0
+Stock added back,Wrong code or mix-up,10,6884.0,17957.0
+Stock written down,Count or check correction,150,-19054.0,-30754.0
+Stock written down,Damage,307,-112399.0,-328193.0
+Stock written down,Found in stock,1,-9.0,-30.0
+Stock written down,Lost or missing,61,-28705.0,-35729.0
+Stock written down,No reason recorded,2783,-314608.0,-586100.0
+Stock written down,"Samples, display, given away",19,-30724.0,-6697.0
+Stock written down,"Sold on another channel, not booked",60,-34012.0,-23156.0
+Stock written down,Wrong code or mix-up,45,-28290.0,-54439.0

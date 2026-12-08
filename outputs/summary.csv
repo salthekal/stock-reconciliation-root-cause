@@ -1,0 +1,20 @@
+,value
+Period,01 Dec 2009 - 09 Dec 2011
+Invoice lines,1067371
+Product SKUs sold,4707
+Sales (GBP),20108995
+Stock adjustment lines,6055
+Write-down lines / units / value (GBP),"3426 / 567801 / 1,065,097"
+Added-back lines / units / value (GBP),"2629 / 230203 / 472,538"
+Write-downs with no reason recorded: lines (%),81.2
+Write-downs with no reason recorded: value (%),55.0
+Write-downs with a known cause: value (GBP),478997
+SKUs written down and later found again,115
+Units found again vs written down on those SKUs,21749 vs 48274
+Median days from write-down to find,89
+A items (SKUs) / share of sales,1024 / 80%
+Write-down value on A items (%),49.1
+Credit notes as % of sales,3.61
+Netherlands: customers / sales (GBP) / credit rate (%),"23 / 549,953 / 0.67"
+SKUs with no sale in the last 6 months,1343
+  of which still adjusted after their last sale (still on the shelf),1026

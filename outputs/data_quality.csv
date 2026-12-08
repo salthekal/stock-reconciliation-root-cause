@@ -1,0 +1,8 @@
+,count
+Lines,1067371
+Lines without customer ID,243007
+"Non-stock codes (postage, fees, manual, bank charges)",6093
+Credit note lines,19494
+Zero-price stock adjustment lines,6055
+Exact duplicate lines,34335
+Negative quantity on a normal invoice with a price,0
