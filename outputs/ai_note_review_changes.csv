@@ -1,0 +1,22 @@
+cause,ai_cause,lines,value_gbp
+Wrong code or mix-up,Invoice or credit error,9,23663.0
+No reason recorded,Invoice or credit error,5,10592.0
+No reason recorded,Supplier delivery difference,2,6183.0
+Product name only (no reason),Invoice or credit error,5,5610.0
+No reason recorded,Found in stock,1,4165.0
+Product name only (no reason),"Samples, display, given away",10,3119.0
+Product name only (no reason),"Sold on another channel, not booked",4,2998.0
+No reason recorded,Count or check correction,1,962.0
+No reason recorded,"Sold on another channel, not booked",1,862.0
+No reason recorded,"Samples, display, given away",4,798.0
+Product name only (no reason),Wrong code or mix-up,1,780.0
+Count or check correction,Invoice or credit error,1,713.0
+No reason recorded,Quality problem,3,550.0
+Wrong code or mix-up,Supplier delivery difference,1,520.0
+Product name only (no reason),Supplier delivery difference,1,403.0
+No reason recorded,Damage,3,395.0
+Product name only (no reason),Count or check correction,2,257.0
+No reason recorded,Wrong code or mix-up,1,222.0
+Damage,Product name only (no reason),24,100.0
+"Samples, display, given away",Product name only (no reason),2,2.0
+"Sold on another channel, not booked",Product name only (no reason),1,0.0

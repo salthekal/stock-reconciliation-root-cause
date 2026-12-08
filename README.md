@@ -52,6 +52,28 @@ Root-cause analysis of the **real stock adjustments** of a European B2B wholesal
 4. **Pair** write-downs with later "found" or count corrections on the same SKU.
 5. **Profile** every SKU: ABC by sales value, XYZ by monthly demand variability, write-down rate, return rate and days since last sale ([`sku_profile.csv`](outputs/sku_profile.csv)). Build the risk-based count plan from that profile.
 
+## AI check of the keyword rules
+
+Keyword rules are fast and easy to audit, but they read words, not meaning. So I had an LLM (Claude) read all 541 distinct adjustment notes next to the rule's answer and flag where the rule was wrong or missed a reason. I checked each flag and accepted 53 corrections ([`ai_review.py`](src/ai_review.py), [`ai_note_review_changes.csv`](outputs/ai_note_review_changes.csv)).
+
+- **The rules made real mistakes.** 27 lines were product names read as reasons: "watering can" and "hot water bottle" matched the damage word "water", and "gift tags" matched "gift".
+- **The AI found a cause the rules did not have: invoice and credit mistakes** ("zebra invcing error", "incorrectly credited", "my error"). Worth about £41k at selling price, most of it previously filed under "wrong code".
+- **It also found supplier quantity differences** ("carton qnty was 216 not 144") and reasons hidden in typos ("dagamed", "damges").
+- **But the big gap stays.** Write-down value with no reason went only from 55.0% to 52.7%. Most notes are blank, "?" or a product name, and no model can read a reason that was never written. The fix is a process one: a required reason list on the adjustment screen.
+
+## How I built this with AI
+
+- **Finding the data.** I used Claude to search for a real dataset with stock adjustments and notes. It found the UCI Online Retail II data in an R package mirror that my environment could reach, and wrote `prepare.py` to load it.
+- **Analysis code.** The AI drafted the cleaning, classification, pairing and SKU profile code. I checked the results against the raw lines, for example that every paired "found" line comes after its write-down and that the duplicate count matches the raw file.
+- **Keyword rules, then an AI check.** I wrote the rules with the AI from the most common notes, then used the AI as a second reader of every note (above). The corrections are stored in the code, so the result can be rerun without an API key.
+- **Charts and write-up.** The AI drafted the charts and this README; every number comes from the scripts.
+
+## Limits
+
+- Online Retail II is a UK gift wholesaler (2009 to 2011), not a 3PL warehouse. The methods carry over; the numbers do not.
+- Values use the median selling price, because cost prices are not in the data, so they overstate the cost of a loss.
+- "Lost then found" pairs a write-down with a later positive adjustment on the same SKU. It is a strong sign, not proof, that the same units came back.
+
 ## Files
 
 `outputs/stock_adjustments.csv` (every adjustment with its cause), `adjustments_by_cause.csv`, `lost_then_found.csv`, `sku_profile.csv`, `abc_summary.csv`, `count_plan.csv`, `returns_by_market.csv`, `monthly_trend.csv`, `data_quality.csv`, `summary.csv`. The Power BI report layout is in [`powerbi/POWERBI_GUIDE.md`](powerbi/POWERBI_GUIDE.md).
@@ -64,6 +86,7 @@ cd src
 python prepare.py   # downloads the real dataset (R data package copy of UCI 502) into data/raw/
 python analysis.py
 python charts.py
+python ai_review.py  # AI check of the keyword rules
 ```
 
 Data source: Chen, D. (2012/2019). *Online Retail II*. UCI Machine Learning Repository, CC BY 4.0. https://doi.org/10.24432/C5CG6D
